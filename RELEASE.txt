@@ -1,0 +1,48 @@
+RetrotxtJS Release & Publish Process
+====================================
+
+Development Commands
+--------------------
+  pnpm build   Run default Grunt build tasks to generate dist/
+  pnpm lint    Run ESLint and Stylelint via Grunt
+  pnpm test    Run QUnit tests via Grunt
+  pnpm serve   Serve dist/ locally on http://127.0.0.1:8087 with CORS
+
+1. Authenticate with npm (if needed)
+------------------------------------
+Check current login:
+  npm whoami
+
+If not logged in, either:
+  a) Run `npm login` and open/paste the login URL in your browser, OR
+  b) Create a Granular Access Token on npmjs.com (Read & write for `retrotxt`)
+     and save it to ~/.npmrc:
+       npm config set //registry.npmjs.org/:_authToken <your-token>
+
+2. Bump Version
+---------------
+Update "version" in package.json (e.g. 2.0.3 -> 2.0.4).
+
+3. Publish to npm
+-----------------
+Run:
+  pnpm publish
+
+Note: `prepublishOnly` automatically runs `grunt lint && grunt test && grunt default`
+before publishing, so dist/ is always linted, tested, and freshly built.
+
+4. Verify on npm
+----------------
+Confirm the published version immediately via the registry:
+  npm view retrotxt version
+
+Note: The npmjs.com web UI can take 1-5 minutes to update due to caching.
+You can check the direct URL: https://www.npmjs.com/package/retrotxt/v/<version>
+
+5. Commit & Tag on GitHub
+-------------------------
+Commit the version bump and rebuilt dist/ files, tag the release, and push:
+  git add -A
+  git commit -m "Release v<version>"
+  git tag v<version>
+  git push --follow-tags

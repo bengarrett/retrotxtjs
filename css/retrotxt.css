@@ -1,5 +1,4 @@
 :root {
-  --display: auto;
   --mono: "Courier New", "Courier", monospace;
 }
 
@@ -9,7 +8,7 @@
     url("../font/amiga/TopazPlus_a1200.ttf") format("ttf"),
     url("../font/amiga/TopazPlus_a1200.woff") format("woff"),
     url("../font/amiga/TopazPlus_a1200.woff2") format("woff2");
-  font-display: var(--display);
+  font-display: auto;
 }
 
 .retrotxt-font-amiga {
@@ -24,7 +23,7 @@
     url("../font/pc/Mx437_IBM_VGA_8x16.ttf") format("ttf"),
     url("../font/pc/WebPlus_IBM_VGA_8x16.woff") format("woff"),
     url("../font/pc/WebPlus_IBM_VGA_8x16.woff2") format("woff2");
-  font-display: var(--display);
+  font-display: auto;
 }
 
 .retrotxt-font-msdos {

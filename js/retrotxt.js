@@ -48,7 +48,7 @@ import { LegacyText, DOS437En, ISO88591, Win1252EN } from "./module/text.js";
     css() {
       const link = document.createElement(`link`);
       link.setAttribute(`rel`, `stylesheet`);
-      link.setAttribute(`href`, `../css/retrotxt.css`);
+      link.setAttribute(`href`, new URL(`../css/retrotxt.css`, import.meta.url).href);
       return link;
     }
 
@@ -135,7 +135,7 @@ import { LegacyText, DOS437En, ISO88591, Win1252EN } from "./module/text.js";
       const codePage = () => {
         switch (id) {
           case optAmiga:
-            return `ISO-8895-1`;
+            return `ISO-8859-1`;
           case optDOS:
             return `CP-437`;
           case optWin9x:
@@ -210,7 +210,7 @@ import { LegacyText, DOS437En, ISO88591, Win1252EN } from "./module/text.js";
       let elm = a;
       if (typeof a === `undefined` || a === null)
         elm = document.getElementById(optWrap);
-      if (a.classList.contains(activefont)) {
+      if (elm.classList.contains(activefont)) {
         return this._wrapOff(elm, true);
       }
       this._wrapOn(elm, true);

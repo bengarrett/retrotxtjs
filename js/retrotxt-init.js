@@ -1,4 +1,6 @@
-window.onload = function () {
+var initSrc = document.currentScript ? document.currentScript.src : "";
+
+window.addEventListener("load", function () {
   var features = (function () {
     // Check ES2015 basic support
     // Chrome 45, Firefox 22, Safari 10
@@ -26,7 +28,9 @@ window.onload = function () {
   if (pre == null) return;
 
   var s = document.createElement("script");
-  s.src = "/js/retrotxt.js";
+  s.src = initSrc
+    ? initSrc.replace(/[^/]+$/, "retrotxt.js")
+    : "/js/retrotxt.js";
   s.type = "module";
   document.body.appendChild(s);
-};
+});

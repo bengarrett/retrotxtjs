@@ -15,7 +15,7 @@
   "bugs": {
     "url": "https://github.com/bengarrett/retrotxtjs/issues"
   },
-  "license": "LGPL-3.0",
+  "license": "LGPL-3.0-or-later",
   "author": "Ben Garrett",
   "files": [
     "dist/css",
@@ -27,31 +27,41 @@
     "type": "git",
     "url": "git+https://github.com/bengarrett/retrotxtjs.git"
   },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "devDependencies": {
+    "@eslint/js": "^10.0.0",
     "eslint": "^10.0.2",
     "globals": "^17.3.0",
-    "grunt": "~1.6.1",
+    "grunt": "^1.6.1",
     "grunt-banner": "^0.6.0",
     "grunt-contrib-clean": "^2.0.1",
     "grunt-contrib-connect": "^5.0.1",
     "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-cssmin": "^5.0.0",
-    "grunt-contrib-qunit": "^10.1.1",
+    "grunt-contrib-qunit": "^11.0.0",
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-eslint": "^27.0.0",
     "grunt-stylelint": "^0.21.0",
     "http-server": "^14.1.1",
     "prettier": "^3.4.2",
-    "qunit": "~2.26.0",
-    "stylelint": "^16.12.0",
+    "qunit": "^3.0.0",
+    "stylelint": "^18.1.0",
     "stylelint-config-idiomatic-order": "^10.0.0",
-    "stylelint-config-standard": "^39.0.0",
-    "stylelint-order": "^8.1.1"
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-order": "^9.0.0"
+  },
+  "scripts-info": {
+    "build": "Run default Grunt build tasks to generate dist/ (pnpm build or npm run build)",
+    "lint": "Run ESLint and Stylelint via Grunt (pnpm lint or npm run lint)",
+    "test": "Run QUnit tests via Grunt (pnpm test or npm test)",
+    "serve": "Serve dist/ locally on http://127.0.0.1:8087 with CORS (pnpm serve or npm run serve)"
   },
   "scripts": {
-    "build": "npx grunt default",
-    "lint": "npx grunt lint",
-    "test": "npx grunt test",
-    "serve": "npx http-server dist --cors --port 8087"
+    "build": "grunt default",
+    "lint": "grunt lint",
+    "test": "grunt test",
+    "serve": "http-server dist --cors --port 8087"
   }
 }

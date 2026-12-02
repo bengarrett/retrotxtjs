@@ -56,12 +56,14 @@
     "build": "Run default Grunt build tasks to generate dist/ (pnpm build or npm run build)",
     "lint": "Run ESLint and Stylelint via Grunt (pnpm lint or npm run lint)",
     "test": "Run QUnit tests via Grunt (pnpm test or npm test)",
-    "serve": "Serve dist/ locally on http://127.0.0.1:8087 with CORS (pnpm serve or npm run serve)"
+    "serve": "Serve dist/ locally on http://127.0.0.1:8087 with CORS (pnpm serve or npm run serve)",
+    "prepublishOnly": "Automatically run lint, tests, and build before publishing to npm"
   },
   "scripts": {
     "build": "grunt default",
     "lint": "grunt lint",
     "test": "grunt test",
-    "serve": "http-server dist --cors --port 8087"
+    "serve": "http-server dist --cors --port 8087",
+    "prepublishOnly": "grunt lint && grunt test && grunt default"
   }
 }
